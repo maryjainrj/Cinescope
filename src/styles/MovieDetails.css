@@ -687,3 +687,60 @@
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+/* ---------- ADDITION: hero image + gradient overlay (non-invasive additions) ---------- */
+
+/* Force existing background properties to be ignored so we can use an <img> + overlay.
+   Using !important ensures we don't have to delete the earlier background-* rules. */
+.movie-hero-backdrop {
+  background: none !important;
+  background-image: none !important;
+  padding: 0; /* hero content paddings will be handled by hero-content-container */
+  height: 48vh;      /* new hero height for better visual */
+  min-height: 300px;
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+
+/* background image element inserted in JSX as <img class="hero-bg-img" src={movie.poster} /> */
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  filter: saturate(0.98) contrast(0.95);
+}
+
+/* gradient overlay to replicate the old inline linear-gradient */
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgba(20,20,20,0.3) 0%, rgba(20,20,20,0.9) 50%, #141414 100%);
+}
+
+/* content container sits above the image + gradient */
+.hero-content-container {
+  position: relative;
+  z-index: 2;
+  padding: 18px 36px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* responsive tweaks for new hero layout */
+@media (max-width: 992px) {
+  .movie-hero-backdrop { height: 44vh; min-height: 220px; }
+  .hero-bg-img { object-position: center 20%; }
+  .hero-content-container { padding: 12px 20px; }
+}
+
+@media (max-width: 576px) {
+  .movie-hero-backdrop { height: 40vh; min-height: 180px; }
+  .hero-content-container { padding: 10px 12px; }
+}

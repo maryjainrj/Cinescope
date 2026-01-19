@@ -1,9 +1,10 @@
+// src/pages/Movies.jsx
 // ---------------------------------------------------------
 // Movies.jsx - Movies Listing with Search & Filters
 // Member 3: Dinesh Babu Illamaran - Movie Content & Features
 // ---------------------------------------------------------
 
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import moviesData from "../data/movies.json";
@@ -50,7 +51,7 @@ function Movies() {
     navigate(`/movies/${movieId}`);
   };
 
-  // Animation variants
+  // Animation variants (kept as props, not inline CSS)
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -79,7 +80,7 @@ function Movies() {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.7 }}
       >
-        <div className="hero-background-overlay"></div>
+        <div className="hero-background-overlay" />
         <div className="hero-content-wrapper">
           <motion.div
             initial={{ y: 30, opacity: 0 }}
@@ -87,7 +88,7 @@ function Movies() {
             transition={{ delay: 0.2, duration: 0.6 }}
           >
             <h1 className="hero-main-title">
-              <i className="fas fa-film"></i> Discover Movies
+              <i className="fas fa-film" aria-hidden="true" /> Discover Movies
             </h1>
             <p className="hero-description">
               Explore our complete collection of {moviesData.length} amazing films
@@ -107,7 +108,7 @@ function Movies() {
           {/* Search Bar */}
           <div className="filter-item search-box">
             <label htmlFor="search-input" className="filter-label">
-              <i className="fas fa-search"></i> Search
+              <i className="fas fa-search" aria-hidden="true" /> Search
             </label>
             <input
               id="search-input"
@@ -122,7 +123,7 @@ function Movies() {
           {/* Genre Filter */}
           <div className="filter-item">
             <label htmlFor="genre-filter" className="filter-label">
-              <i className="fas fa-layer-group"></i> Genre
+              <i className="fas fa-layer-group" aria-hidden="true" /> Genre
             </label>
             <select
               id="genre-filter"
@@ -141,7 +142,7 @@ function Movies() {
           {/* Sort Filter */}
           <div className="filter-item">
             <label htmlFor="sort-filter" className="filter-label">
-              <i className="fas fa-sort"></i> Sort By
+              <i className="fas fa-sort" aria-hidden="true" /> Sort By
             </label>
             <select
               id="sort-filter"
@@ -158,7 +159,7 @@ function Movies() {
           {/* Results Count */}
           <div className="filter-item results-count">
             <span className="count-badge">
-              <i className="fas fa-film"></i> {filteredMovies.length} Results
+              <i className="fas fa-film" aria-hidden="true" /> {filteredMovies.length} Results
             </span>
           </div>
         </motion.div>
@@ -170,10 +171,10 @@ function Movies() {
           <div className="movies-grid">
             {Array.from({ length: 20 }).map((_, idx) => (
               <div key={idx} className="movie-card-enhanced skeleton">
-                <div className="skeleton-poster"></div>
+                <div className="skeleton-poster" />
                 <div className="skeleton-content">
-                  <div className="skeleton-line"></div>
-                  <div className="skeleton-line short"></div>
+                  <div className="skeleton-line" />
+                  <div className="skeleton-line short" />
                 </div>
               </div>
             ))}
@@ -194,6 +195,10 @@ function Movies() {
                 onMouseLeave={() => setHoveredMovie(null)}
                 whileHover={{ scale: 1.05, zIndex: 10 }}
                 onClick={() => handleMovieClick(movie.id)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => { if (e.key === "Enter") handleMovieClick(movie.id); }}
+                aria-label={`Open ${movie.title} details`}
               >
                 <div className="movie-poster-wrapper">
                   <img
@@ -202,24 +207,20 @@ function Movies() {
                     className="movie-poster"
                     loading="lazy"
                     onError={(e) => {
-                      e.target.onerror = null; // Prevent infinite loop
+                      e.target.onerror = null;
                       e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='450'%3E%3Crect width='300' height='450' fill='%231a1a1a'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='20' fill='%23666'%3ENo Image%3C/text%3E%3C/svg%3E";
                     }}
                   />
-                  <div className={`movie-overlay ${hoveredMovie === movie.id ? 'active' : ''}`}>
+                  <div className={`movie-overlay ${hoveredMovie === movie.id ? "active" : ""}`}>
                     <div className="overlay-content">
                       <h3 className="movie-title">{movie.title}</h3>
                       <div className="movie-meta">
-                        <span className="movie-rating">
-                          <i className="fas fa-star"></i> {movie.rating}
-                        </span>
+                        <span className="movie-rating"><i className="fas fa-star" aria-hidden="true" /> {movie.rating}</span>
                         <span className="movie-year">{movie.year}</span>
                       </div>
-                      <p className="movie-genre">
-                        <i className="fas fa-tag"></i> {movie.genre}
-                      </p>
-                      <button className="play-button">
-                        <i className="fas fa-play"></i> Watch
+                      <p className="movie-genre"><i className="fas fa-tag" aria-hidden="true" /> {movie.genre}</p>
+                      <button className="play-button" onClick={(e) => { e.stopPropagation(); handleMovieClick(movie.id); }}>
+                        <i className="fas fa-play" aria-hidden="true" /> Watch
                       </button>
                     </div>
                   </div>
@@ -228,12 +229,8 @@ function Movies() {
             ))}
           </motion.div>
         ) : (
-          <motion.div
-            className="no-results"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            <i className="fas fa-search no-results-icon"></i>
+          <motion.div className="no-results" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+            <i className="fas fa-search no-results-icon" aria-hidden="true" />
             <h3>No movies found</h3>
             <p>Try adjusting your search or filters</p>
             <button
@@ -243,7 +240,7 @@ function Movies() {
                 setSelectedGenre("All");
               }}
             >
-              <i className="fas fa-redo"></i> Reset Filters
+              <i className="fas fa-redo" aria-hidden="true" /> Reset Filters
             </button>
           </motion.div>
         )}

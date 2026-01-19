@@ -32,15 +32,15 @@ function MovieDetails() {
   // Calculate similar movies based on genre and year
   const similarMovies = useMemo(() => {
     if (!movie) return [];
-    
+
     return moviesData
       .filter((m) => m.id !== movie.id)
       .map((m) => ({
         ...m,
-        score: 
-          (m.genre === movie.genre ? 3 : 0) + 
-          (Math.abs(m.year - movie.year) < 5 ? 2 : 0) + 
-          (Math.abs(m.rating - movie.rating) < 0.5 ? 1 : 0)
+        score:
+          (m.genre === movie.genre ? 3 : 0) +
+          (Math.abs(m.year - movie.year) < 5 ? 2 : 0) +
+          (Math.abs(m.rating - movie.rating) < 0.5 ? 1 : 0),
       }))
       .sort((a, b) => b.score - a.score)
       .slice(0, 6);
@@ -69,13 +69,10 @@ function MovieDetails() {
 
   return (
     <div className="movie-details-page-enhanced">
-      {/* Hero Section with Backdrop */}
-      <div 
-        className="movie-hero-backdrop"
-        style={{
-          backgroundImage: `linear-gradient(to bottom, rgba(20, 20, 20, 0.3) 0%, rgba(20, 20, 20, 0.9) 50%, #141414 100%), url(${movie.poster})`
-        }}
-      >
+      {/* Hero Section with Backdrop (image + gradient overlay via CSS) */}
+      <div className="movie-hero-backdrop">
+        <img src={movie.poster} alt={`${movie.title} backdrop`} className="hero-bg-img" />
+        <div className="hero-gradient" />
         <div className="hero-content-container">
           <button
             className="btn-back-movies"
@@ -91,7 +88,7 @@ function MovieDetails() {
       <div className="movie-content-container">
         <div className="movie-content-grid">
           {/* Left Column - Poster */}
-          <motion.div 
+          <motion.div
             className="poster-column"
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -105,10 +102,11 @@ function MovieDetails() {
                 loading="lazy"
                 onError={(e) => {
                   e.target.onerror = null;
-                  e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600'%3E%3Crect width='400' height='600' fill='%231a1a1a'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='24' fill='%23666'%3ENo Poster%3C/text%3E%3C/svg%3E";
+                  e.target.src =
+                    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600'%3E%3Crect width='400' height='600' fill='%231a1a1a'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='24' fill='%23666'%3ENo Poster%3C/text%3E%3C/svg%3E";
                 }}
               />
-              
+
               {/* Streaming Badges on Poster */}
               {movie.streaming && movie.streaming.length > 0 && (
                 <div className="poster-streaming-badges">
@@ -126,7 +124,7 @@ function MovieDetails() {
           </motion.div>
 
           {/* Right Column - Details */}
-          <motion.div 
+          <motion.div
             className="details-column"
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -214,7 +212,7 @@ function MovieDetails() {
                   <i
                     key={star}
                     className={`fas fa-star rating-star-interactive ${
-                      star <= (hoverRating || userRating) ? 'active' : ''
+                      star <= (hoverRating || userRating) ? "active" : ""
                     }`}
                     onClick={() => handleRatingClick(star)}
                     onMouseEnter={() => setHoverRating(star)}

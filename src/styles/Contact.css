@@ -1,0 +1,249 @@
+/* ================================
+   CONTACT PAGE BASE STYLES
+   ================================ */
+
+.contact-page {
+  background: #141414;
+  min-height: 100vh;
+  padding-bottom: 60px;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ================================
+   PAGE TITLE
+   ================================ */
+
+.page-title {
+  color: white;
+  font-size: 3rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.title-icon {
+  color: #e50914;
+}
+
+/* ================================
+   CARD BASE STYLES
+   ================================ */
+
+.card-dark {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.card-dark:hover {
+  transform: translateY(-2px);
+}
+
+/* INFO CARD */
+.info-card {}
+
+/* FORM CARD */
+.form-card {
+  background: linear-gradient(135deg, rgba(229, 9, 20, 0.05) 0%, rgba(0, 0, 0, 0.3) 100%);
+  border: 1px solid rgba(229, 9, 20, 0.3);
+}
+
+/* ================================
+   CARD HEADERS
+   ================================ */
+
+.card-heading {
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.icon-accent {
+  color: #e50914;
+}
+
+/* ================================
+   SUBTEXT
+   ================================ */
+
+.card-subtext {
+  color: #ccc;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+/* ================================
+   CONTACT INFO LISTING
+   ================================ */
+
+.contact-info {
+  color: #ccc;
+}
+
+.contact-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+  color: #ccc;
+}
+
+.info-icon {
+  color: #e50914;
+  font-size: 18px;
+}
+
+/* ================================
+   FORM ELEMENTS
+   ================================ */
+
+.form-label {
+  color: #ccc;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* WHITE INPUT FIELDS (as in your ORIGINAL screenshot) */
+.contact-input {
+  width: 100%;
+  background: white;           /* ← white background */
+  border: 1px solid #ddd;      /* ← light border */
+  color: black;                /* ← black text */
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.contact-input::placeholder {
+  color: #666;
+}
+
+/* Focus state */
+.contact-input:focus {
+  border-color: #e50914;
+  box-shadow: 0 0 8px rgba(229, 9, 20, 0.4);
+}
+
+/* Invalid state */
+.contact-input.is-invalid {
+  border-color: #dc3545;
+  box-shadow: 0 0 8px rgba(220, 53, 69, 0.3);
+}
+
+.invalid-feedback {
+  color: #dc3545;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+/* ================================
+   SUBMIT BUTTON
+   ================================ */
+
+.btn-submit {
+  width: 100%;
+  background: linear-gradient(135deg, #e50914, #b8070f);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-submit:hover {
+  box-shadow: 0 6px 22px rgba(229, 9, 20, 0.32);
+  transform: translateY(-1px);
+}
+
+/* ================================
+   SUCCESS ALERT BOX
+   ================================ */
+
+.alert {
+  padding: 20px;
+  border-radius: 10px;
+  color: white;
+}
+
+.success-alert {
+  background: linear-gradient(135deg, rgba(70, 211, 105, 0.18), rgba(70, 211, 105, 0.1));
+  border: 1px solid rgba(70, 211, 105, 0.5);
+}
+
+.alert-title {
+  color: #46d369;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.alert-text {
+  color: #ccc;
+}
+
+/* ================================
+   MARGINS
+   ================================ */
+
+.mb-3 {
+  margin-bottom: 1rem;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+   ================================ */
+
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 2.4rem;
+  }
+
+  .card-dark {
+    padding: 1rem;
+  }
+
+  .contact-page {
+    padding-bottom: 40px;
+  }
+}
+/* Force DARK inputs for Contact page — put at the END of your CSS file */
+.contact-page .card-dark .contact-input,
+.contact-page .card-dark .contact-input::placeholder,
+.contact-page .card-dark textarea.contact-input,
+.contact-page .card-dark .form-control.contact-input {
+  background: rgba(255,255,255,0.03) !important;   /* subtle dark */
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  color: #e9e9e9 !important;                       /* light text inside */
+  caret-color: #e50914 !important;
+  box-shadow: none !important;
+}
+
+.contact-page .card-dark .contact-input::placeholder {
+  color: rgba(255,255,255,0.45) !important;
+}
+
+/* Focus state */
+.contact-page .card-dark .contact-input:focus,
+.contact-page .card-dark textarea.contact-input:focus {
+  background: rgba(255,255,255,0.035) !important;
+  border-color: rgba(229,9,20,0.85) !important;
+  box-shadow: 0 8px 30px rgba(229,9,20,0.08) !important;
+  color: #fff !important;
+  outline: none !important;
+}
